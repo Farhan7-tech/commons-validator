@@ -29,6 +29,7 @@ class ISSNValidatorGraveyardTest {
     // so a 12 character input, even with the '977' prefix, must be rejected with IllegalArgumentException.
     @Test
     void testExtractFromEAN13RejectsWrongLengthWithIssnPrefix() {
-        assertThrows(IllegalArgumentException.class, () -> ISSNValidator.getInstance().extractFromEAN13("977123456700"));
+        final ISSNValidator validator = ISSNValidator.getInstance();
+        assertThrows(IllegalArgumentException.class, () -> validator.extractFromEAN13("977123456700"));
     }
 }
