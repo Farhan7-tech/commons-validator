@@ -39,4 +39,32 @@ class GenericValidatorGraveyardTest {
     void testIsCreditCardReturnsFalseForNonNumericText() {
         assertFalse(GenericValidator.isCreditCard("abcd"));
     }
+
+    // Javadoc of GenericValidator.isInRange(long,long,long): "Checks if a value is within a range (min & max specified)"
+    // and "@return true if the value is in the specified range." The range is [min, max], so value == min is in range.
+    @Test
+    void testIsInRangeLongAcceptsValueEqualToMin() {
+        assertTrue(GenericValidator.isInRange(5L, 5L, 10L));
+    }
+
+    // Javadoc of GenericValidator.isInRange(long,long,long): "@return true if the value is in the specified range."
+    // The range is [min, max], so value == max is in range.
+    @Test
+    void testIsInRangeLongAcceptsValueEqualToMax() {
+        assertTrue(GenericValidator.isInRange(10L, 5L, 10L));
+    }
+
+    // Javadoc of GenericValidator.isInRange(long,long,long): "@return true if the value is in the specified range."
+    // 4 is below min 5, so it is not in the range [5, 10].
+    @Test
+    void testIsInRangeLongRejectsValueBelowMin() {
+        assertFalse(GenericValidator.isInRange(4L, 5L, 10L));
+    }
+
+    // Javadoc of GenericValidator.isInRange(long,long,long): "@return true if the value is in the specified range."
+    // 11 is above max 10, so it is not in the range [5, 10].
+    @Test
+    void testIsInRangeLongRejectsValueAboveMax() {
+        assertFalse(GenericValidator.isInRange(11L, 5L, 10L));
+    }
 }
