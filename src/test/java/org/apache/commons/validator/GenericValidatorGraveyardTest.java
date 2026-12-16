@@ -67,4 +67,18 @@ class GenericValidatorGraveyardTest {
     void testIsInRangeLongRejectsValueAboveMax() {
         assertFalse(GenericValidator.isInRange(11L, 5L, 10L));
     }
+
+    // Javadoc of GenericValidator.maxValue(double,double): "@return true if the value is <= the specified maximum."
+    // Equality satisfies <=, so 10.0 against max 10.0 must be true.
+    @Test
+    void testMaxValueDoubleAcceptsValueEqualToMax() {
+        assertTrue(GenericValidator.maxValue(10.0, 10.0));
+    }
+
+    // Javadoc of GenericValidator.maxValue(double,double): "Checks if the value is less than or equal to the max."
+    // 10.5 is greater than max 10.0, so the result must be false.
+    @Test
+    void testMaxValueDoubleRejectsValueAboveMax() {
+        assertFalse(GenericValidator.maxValue(10.5, 10.0));
+    }
 }
