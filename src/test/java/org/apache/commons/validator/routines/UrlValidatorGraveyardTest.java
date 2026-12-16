@@ -16,6 +16,7 @@
  */
 package org.apache.commons.validator.routines;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -31,5 +32,12 @@ public class UrlValidatorGraveyardTest {
     void testAllowAllSchemesIgnoresSchemesArrayWithNullElement() {
         final UrlValidator validator = new UrlValidator(new String[] { null }, null, UrlValidator.ALLOW_ALL_SCHEMES);
         assertTrue(validator.isValid("http://www.apache.org/"));
+    }
+
+    // Javadoc of UrlValidator.isValid(String): "A null value is considered invalid.", so the result is false
+    // and no exception is thrown.
+    @Test
+    void testIsValidReturnsFalseForNull() {
+        assertFalse(new UrlValidator().isValid(null));
     }
 }
