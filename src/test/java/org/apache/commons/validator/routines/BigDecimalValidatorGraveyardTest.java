@@ -18,6 +18,9 @@
 package org.apache.commons.validator.routines;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+import java.math.BigDecimal;
 
 import org.junit.jupiter.api.Test;
 
@@ -52,5 +55,12 @@ class BigDecimalValidatorGraveyardTest {
     @Test
     void testRemoveSymbolKeepsSpaceNotAdjacentToSymbol() {
         assertEquals("0 0", BigDecimalValidator.removeSymbol("0 0", '$'));
+    }
+
+    // Javadoc of minValue(Number, Number): "Tests if the value is greater than or equal to a minimum, comparing the exact values."
+    // 9007199254740991.5 is exactly below 9007199254740992, so the result is false even though doubleValue() would round it up to 2^53.
+    @Test
+    void testMinValueNumberComparesExactValuesForFiniteOperands() {
+        assertFalse(new BigDecimalValidator().minValue((Number) new BigDecimal("9007199254740991.5"), (Number) new BigDecimal("9007199254740992")));
     }
 }
