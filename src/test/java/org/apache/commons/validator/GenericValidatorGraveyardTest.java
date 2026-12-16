@@ -81,4 +81,25 @@ class GenericValidatorGraveyardTest {
     void testMaxValueDoubleRejectsValueAboveMax() {
         assertFalse(GenericValidator.maxValue(10.5, 10.0));
     }
+
+    // Javadoc of GenericValidator.minValue(double,double): "@return true if the value is >= the specified minimum."
+    // Equality satisfies >=, so 5.0 against min 5.0 must be true.
+    @Test
+    void testMinValueDoubleAcceptsValueEqualToMin() {
+        assertTrue(GenericValidator.minValue(5.0, 5.0));
+    }
+
+    // Javadoc of GenericValidator.minValue(double,double): "Checks if the value is greater than or equal to the min."
+    // 5.5 is greater than min 5.0, so the result must be true.
+    @Test
+    void testMinValueDoubleAcceptsValueAboveMin() {
+        assertTrue(GenericValidator.minValue(5.5, 5.0));
+    }
+
+    // Javadoc of GenericValidator.minValue(double,double): "@return true if the value is >= the specified minimum."
+    // 4.9 is less than min 5.0, so the result must be false.
+    @Test
+    void testMinValueDoubleRejectsValueBelowMin() {
+        assertFalse(GenericValidator.minValue(4.9, 5.0));
+    }
 }
