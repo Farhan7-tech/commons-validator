@@ -102,4 +102,18 @@ class GenericValidatorGraveyardTest {
     void testMinValueDoubleRejectsValueBelowMin() {
         assertFalse(GenericValidator.minValue(4.9, 5.0));
     }
+
+    // Javadoc of GenericValidator.minValue(int,int): "@return true if the value is >= the specified minimum."
+    // Equality satisfies >=, so 5 against min 5 must be true.
+    @Test
+    void testMinValueIntAcceptsValueEqualToMin() {
+        assertTrue(GenericValidator.minValue(5, 5));
+    }
+
+    // Javadoc of GenericValidator.minValue(int,int): "Checks if the value is greater than or equal to the min."
+    // 4 is less than min 5, so the result must be false.
+    @Test
+    void testMinValueIntRejectsValueBelowMin() {
+        assertFalse(GenericValidator.minValue(4, 5));
+    }
 }
