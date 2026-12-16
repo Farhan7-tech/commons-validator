@@ -16,6 +16,9 @@
  */
 package org.apache.commons.validator.routines;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,5 +38,26 @@ class IBANValidatorGraveyardTest {
         assertThrows(IllegalArgumentException.class, () -> validator.setValidator("GB", 0, "GB"));
         assertTrue(validator.hasValidator("GB"));
         assertTrue(validator.hasValidator("IM"));
+    }
+
+    // Javadoc of IBANValidator.setValidator(Validator): "@throws IllegalStateException if an attempt is made to modify the singleton validator."
+    // The class Javadoc also says "The singleton default instance cannot be modified in this way."
+    @Test
+    void testSetValidatorOnSingletonThrowsIllegalStateException() {
+        final IBANValidator singleton = IBANValidator.getInstance();
+        final IBANValidator.Validator replacement = new IBANValidator.Validator("GB", 22, "GB\\d{20}");
+        final IllegalStateException e = assertThrows(IllegalStateException.class, () -> singleton.setValidator(replacement));
+        assertEquals("The singleton validator cannot be modified", e.getMessage());
+    }
+
+    // Javadoc of IBANValidator.setValidator(Validator): "@return The previous Validator, or null if there was none."
+    // GB is installed by default, so replacing it must return that previous GB validator.
+    @Test
+    void testSetValidatorReturnsPreviousValidator() {
+        final IBANValidator validator = new IBANValidator();
+        final IBANValidator.Validator old = validator.getValidator("GB");
+        assertNotNull(old);
+        final IBANValidator.Validator prev = validator.setValidator(new IBANValidator.Validator("GB", 22, "GB\\d{20}"));
+        assertSame(old, prev);
     }
 }
